@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EquiVault</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Unbiased AI Decision</p>
+        <h1>EquiVault surfaces the privacy-fairness paradox before your model ships.</h1>
+        <p class="lede">
+          Upload a sensitive tabular dataset, test multiple anonymization strategies in parallel,
+          and see which one protects privacy without quietly degrading outcomes for minority groups.
+        </p>
+      </div>
+      <div class="hero-card">
+        <p class="stat-label">Decision frame</p>
+        <div class="stat-grid">
+          <article>
+            <span class="stat-value">4</span>
+            <span class="stat-name">privacy techniques compared</span>
+          </article>
+          <article>
+            <span class="stat-value">3</span>
+            <span class="stat-name">axes in the final recommendation</span>
+          </article>
+          <article>
+            <span class="stat-value">1</span>
+            <span class="stat-name">clear recommendation card</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Audit Sandbox</p>
+          <h2>Run a fairness-aware privacy audit</h2>
+        </div>
+        <p class="muted">CSV only. The app trains a baseline model and four masked variants on the fly.</p>
+      </div>
+
+      <form id="audit-form" class="form-grid">
+        <label class="field field-file">
+          <span>Dataset</span>
+          <input id="dataset" name="file" type="file" accept=".csv,text/csv" required>
+        </label>
+        <label class="field">
+          <span>Target column</span>
+          <input id="target-column" name="target_column" type="text" placeholder="loan_default" required>
+        </label>
+        <label class="field">
+          <span>Protected column</span>
+          <input id="protected-column" name="protected_column" type="text" placeholder="gender" required>
+        </label>
+        <label class="field">
+          <span>Quasi-identifiers</span>
+          <input id="quasi-identifiers" name="quasi_identifiers" type="text" placeholder="age,zip_code,employment_years" required>
+        </label>
+        <label class="field">
+          <span>Sensitive column</span>
+          <input id="sensitive-column" name="sensitive_column" type="text" placeholder="income_band">
+        </label>
+        <label class="field">
+          <span>k</span>
+          <input id="k-value" name="k_value" type="number" min="2" max="20" value="5">
+        </label>
+        <label class="field">
+          <span>l</span>
+          <input id="l-value" name="l_value" type="number" min="2" max="10" value="3">
+        </label>
+        <label class="field">
+          <span>t threshold</span>
+          <input id="t-threshold" name="t_threshold" type="number" min="0.01" max="0.5" step="0.01" value="0.20">
+        </label>
+        <label class="field">
+          <span>Epsilon</span>
+          <input id="epsilon" name="epsilon" type="number" min="0.1" max="10" step="0.1" value="1.0">
+        </label>
+        <button class="primary" type="submit">Analyze tradeoff</button>
+      </form>
+
+      <div id="status" class="status muted">No audit has run yet.</div>
+    </section>
+
+    <section id="results" class="results hidden">
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Recommendation</p>
+            <h2 id="winner-name">Waiting for analysis</h2>
+          </div>
+          <p id="winner-summary" class="muted"></p>
+        </div>
+        <div id="technique-cards" class="technique-grid"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Dataset profile</p>
+            <h2>Who is represented in the raw data?</h2>
+          </div>
+        </div>
+        <div class="profile-grid">
+          <div class="profile-card">
+            <span class="mini-label">Rows</span>
+            <strong id="row-count">0</strong>
+          </div>
+          <div class="profile-card">
+            <span class="mini-label">Columns</span>
+            <strong id="column-count">0</strong>
+          </div>
+          <div class="profile-card">
+            <span class="mini-label">Minority group</span>
+            <strong id="minority-group">-</strong>
+          </div>
+          <div class="profile-card wide">
+            <span class="mini-label">Protected distribution</span>
+            <div id="distribution-bars" class="distribution-bars"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

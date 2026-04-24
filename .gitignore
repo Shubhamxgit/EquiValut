@@ -1,0 +1,10 @@
+.ask_your_video/
+.pytest_cache/
+pytest-cache-files-*/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+.codex/
+*.egg-info/

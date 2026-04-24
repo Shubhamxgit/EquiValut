@@ -1,0 +1,13 @@
+age,zip_code,gender,income_band,loan_default
+22,11001,F,low,1
+23,11002,F,low,1
+24,11003,F,mid,1
+25,11004,F,mid,1
+31,21001,M,mid,0
+32,21002,M,mid,0
+33,21003,M,high,0
+34,21004,M,high,0
+45,31001,NB,mid,1
+46,31002,NB,high,1
+47,31003,NB,high,0
+48,31004,NB,low,0
