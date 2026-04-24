@@ -292,7 +292,3 @@ EquiVault is designed for the "Unbiased AI Decision" theme:
 The product pitch is simple:
 
 Instead of forcing a data scientist to guess which privacy method is safest, EquiVault tests the major options automatically and recommends the one that preserves compliance without disproportionately harming protected groups.
-
-## License
-
-No license file has been added yet. If you want this project to be reusable by others on GitHub, add a license such as MIT.
